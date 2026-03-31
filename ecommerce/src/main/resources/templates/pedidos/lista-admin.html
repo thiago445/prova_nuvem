@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout :: html(
+          pageTitle='Pedidos Admin — NEXUS STORE',
+          content=~{::main},
+          extraHead=~{},
+          extraScript=~{}
+      )}">
+<main>
+    <div class="main">
+        <div class="d-flex align-center justify-between mb-3">
+            <div class="page-header" style="margin-bottom:0;">
+                <h2>GESTÃO DE <span>PEDIDOS</span></h2>
+                <p>// Painel administrativo — todos os pedidos</p>
+            </div>
+        </div>
+
+        <!-- Stats rápidas -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem;">
+            <div th:each="stat : ${ {
+                {'TOTAL', pedidos.size(), 'var(--neon-cyan)'},
+                {'CONFIRMADOS', pedidos.stream().filter(p -> 'CONFIRMADO'.equals(p.status)).count(), 'var(--neon-green)'},
+                {'PENDENTES',   pedidos.stream().filter(p -> 'PENDENTE'.equals(p.status)).count(), 'var(--neon-yellow)'},
+                {'CANCELADOS',  pedidos.stream().filter(p -> 'CANCELADO'.equals(p.status)).count(), 'var(--neon-pink)'}
+              } }"
+                 style="background:var(--bg-card);border:1px solid rgba(0,245,255,.1);border-radius:4px;
+                        padding:1.25rem;text-align:center;">
+                <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);
+                            letter-spacing:.15em;margin-bottom:.5rem;" th:text="'// ' + ${stat[0]}">LABEL</div>
+                <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;"
+                     th:style="'color:' + ${stat[2]}"
+                     th:text="${stat[1]}">0</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="table-header">
+                <span class="table-title">// LISTA DE PEDIDOS</span>
+                <span class="text-mono" style="font-size:.7rem;color:var(--text-muted);"
+                      th:text="${pedidos.size()} + ' pedidos'">0</span>
+            </div>
+            <div th:if="${!pedidos.isEmpty()}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DATA</th>
+                            <th>CLIENTE</th>
+                            <th>PRODUTO</th>
+                            <th>QTD</th>
+                            <th>TOTAL</th>
+                            <th>PAGAMENTO</th>
+                            <th>ENTREGA</th>
+                            <th>STATUS</th>
+                            <th>AÇÃO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${pedidos}">
+                            <td class="text-mono" style="font-size:.7rem;color:var(--text-muted);"
+                                th:text="${p.dataPedido}">-</td>
+                            <td>
+                                <div th:text="${p.clienteNome}">-</div>
+                                <div class="text-mono" style="font-size:.65rem;color:var(--text-muted);"
+                                     th:text="${p.clienteId}">-</div>
+                            </td>
+                            <td>
+                                <div th:text="${p.produtoMarca + ' ' + p.produtoNome}">-</div>
+                                <div class="text-mono" style="font-size:.65rem;color:var(--text-muted);"
+                                     th:text="'R$ ' + ${#numbers.formatDecimal(p.precoUnitario, 1, 'POINT', 2, 'COMMA')} + ' /un'">-</div>
+                            </td>
+                            <td th:text="${p.quantidade}">0</td>
+                            <td style="color:var(--neon-green);font-family:var(--font-display);font-size:.9rem;"
+                                th:text="'R$ ' + ${#numbers.formatDecimal(p.valorTotal, 1, 'POINT', 2, 'COMMA')}">R$ 0</td>
+                            <td class="text-mono" style="font-size:.7rem;" th:text="${p.metodoPagamento?.replace('_',' ')}">-</td>
+                            <td class="text-mono" style="font-size:.7rem;" th:text="${p.metodoEntrega?.replace('_',' ')}">-</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="'badge-' + ${p.status?.toLowerCase()}"
+                                      th:text="${p.status}">-</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/checkout/admin/status}" method="post"
+                                      style="display:flex;gap:.5rem;align-items:center;">
+                                    <input type="hidden" name="clienteId" th:value="${p.clienteId}"/>
+                                    <input type="hidden" name="pedidoId"  th:value="${p.id}"/>
+                                    <select class="form-select" name="status" style="font-size:.7rem;padding:.3rem .5rem;">
+                                        <option th:each="s : ${ {'PENDENTE','CONFIRMADO','ENVIADO','ENTREGUE','CANCELADO'} }"
+                                                th:value="${s}" th:text="${s}"
+                                                th:selected="${p.status == s}">S</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-ghost btn-sm">OK</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${pedidos.isEmpty()}" class="empty-state">
+                <div class="empty-icon">◈</div>
+                <h3>NENHUM PEDIDO REGISTRADO</h3>
+            </div>
+        </div>
+    </div>
+</main>
+</html>

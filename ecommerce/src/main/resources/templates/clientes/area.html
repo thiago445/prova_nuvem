@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout :: html(
+          pageTitle='Minha Área — NEXUS STORE',
+          content=~{::main},
+          extraHead=~{},
+          extraScript=~{}
+      )}">
+<main>
+    <div class="main">
+        <div th:if="${sucesso}" class="alert alert-sucesso">✓ <span th:text="${sucesso}"></span></div>
+
+        <!-- Header perfil -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-glow);border-radius:8px;
+                    padding:2rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.5rem;
+                    position:relative;overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;right:0;height:2px;
+                        background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple),var(--neon-pink));"></div>
+            <div style="width:72px;height:72px;border-radius:50%;background:rgba(0,245,255,.08);
+                        border:2px solid var(--neon-cyan);display:flex;align-items:center;justify-content:center;
+                        font-family:var(--font-display);font-size:1.5rem;color:var(--neon-cyan);
+                        box-shadow:0 0 20px rgba(0,245,255,.25);flex-shrink:0;"
+                 th:text="${#strings.substring(cliente.nome, 0, 1).toUpperCase()}">U</div>
+            <div>
+                <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;
+                            color:var(--text-bright);" th:text="${cliente.nome}">Nome</div>
+                <div style="font-family:var(--font-mono);font-size:.7rem;color:var(--neon-cyan);
+                            margin-top:.25rem;" th:text="${cliente.email}">email</div>
+                <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);
+                            margin-top:.25rem;" th:text="${cliente.cidade + ' — ' + cliente.estado}">Cidade</div>
+            </div>
+            <div style="margin-left:auto;">
+                <a href="/area-cliente/editar" class="btn btn-ghost btn-sm">✎ EDITAR PERFIL</a>
+            </div>
+        </div>
+
+        <!-- Dados pessoais resumidos -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;">
+            <div th:each="info : ${ {
+                    {'// CPF', cliente.cpf},
+                    {'// TELEFONE', cliente.telefone},
+                    {'// CEP', cliente.cep},
+                    {'// ENDEREÇO', cliente.endereco}
+                } }"
+                 style="background:var(--bg-card);border:1px solid rgba(0,245,255,.1);border-radius:4px;padding:1rem;">
+                <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--neon-cyan);
+                            letter-spacing:.15em;margin-bottom:.25rem;" th:text="${info[0]}">LABEL</div>
+                <div style="font-size:.9rem;color:var(--text-primary);"
+                     th:text="${info[1] ?: '—'}">VALOR</div>
+            </div>
+        </div>
+
+        <!-- Histórico de pedidos -->
+        <div class="page-header">
+            <h2>HISTÓRICO DE <span>PEDIDOS</span></h2>
+            <p th:text="'// ' + ${pedidos.size()} + ' pedidos realizados'">// pedidos</p>
+        </div>
+
+        <div th:if="${!pedidos.isEmpty()}" class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DATA</th>
+                        <th>PRODUTO</th>
+                        <th>QTD</th>
+                        <th>TOTAL</th>
+                        <th>PAGAMENTO</th>
+                        <th>ENTREGA</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pedidos}">
+                        <td><span class="text-mono" style="font-size:.75rem;color:var(--text-muted);"
+                                  th:text="${p.dataPedido}">-</span></td>
+                        <td>
+                            <div style="font-weight:600;" th:text="${p.produtoMarca + ' ' + p.produtoNome}">-</div>
+                            <div style="font-size:.75rem;color:var(--text-muted);" th:text="'R$ ' + ${#numbers.formatDecimal(p.precoUnitario, 1, 'POINT', 2, 'COMMA')} + ' /un'">-</div>
+                        </td>
+                        <td th:text="${p.quantidade}">0</td>
+                        <td><span style="color:var(--neon-green);font-family:var(--font-display);font-size:.9rem;"
+                                  th:text="'R$ ' + ${#numbers.formatDecimal(p.valorTotal, 1, 'POINT', 2, 'COMMA')}">R$ 0</span></td>
+                        <td><span class="text-mono" style="font-size:.7rem;" th:text="${p.metodoPagamento}">-</span></td>
+                        <td><span class="text-mono" style="font-size:.7rem;" th:text="${p.metodoEntrega}">-</span></td>
+                        <td>
+                            <span th:classappend="'badge-' + ${p.status?.toLowerCase()}" class="badge"
+                                  th:text="${p.status}">-</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${pedidos.isEmpty()}" class="empty-state">
+            <div class="empty-icon">◈</div>
+            <h3>NENHUM PEDIDO AINDA</h3>
+            <p>Explore o catálogo e faça seu primeiro pedido.</p>
+            <a href="/" class="btn btn-cyan mt-2">▶ VER PRODUTOS</a>
+        </div>
+    </div>
+</main>
+</html>

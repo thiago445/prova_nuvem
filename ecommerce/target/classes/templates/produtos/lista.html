@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Produtos</title>
+</head>
+<body>
+
+<h1>Lista de Produtos</h1>
+
+<a href="/produtos/novo">Novo Produto</a>
+<hr>
+
+<div th:each="p : ${produtos}">
+    <p>
+        <b th:text="${p.modelo}"></b> -
+        <span th:text="${p.marca}"></span> -
+        R$ <span th:text="${p.preco}"></span>
+    </p>
+
+    <a th:href="@{'/produtos/editar/' + ${p.marca} + '/' + ${p.id}}">Editar</a>
+
+    <form th:action="@{'/produtos/deletar/' + ${p.marca} + '/' + ${p.id}}" method="post">
+        <button type="submit">Excluir</button>
+    </form>
+
+    <hr>
+</div>
+
+<a href="/">Voltar</a>
+
+</body>
+</html>

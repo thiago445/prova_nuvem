@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+</head>
+<body>
+
+<h1>Produtos</h1>
+
+<form method="get" action="/">
+    Marca: <input type="text" name="marca" />
+    Modelo: <input type="text" name="modelo" />
+    Preço máx: <input type="number" step="0.01" name="precoMax" />
+    <button type="submit">Filtrar</button>
+</form>
+
+<hr>
+
+<div th:each="p : ${produtos}">
+    <p>
+        <b th:text="${p.modelo}"></b> -
+        <span th:text="${p.marca}"></span> -
+        R$ <span th:text="${p.preco}"></span>
+    </p>
+
+    <a th:href="@{'/checkout/' + ${p.id}}">Comprar</a>
+    <br><br>
+</div>
+
+<a href="/produtos">Gerenciar Produtos</a>
+
+</body>
+</html>

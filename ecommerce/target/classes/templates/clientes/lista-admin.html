@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout :: html(
+          pageTitle='Clientes Admin — NEXUS STORE',
+          content=~{::main},
+          extraHead=~{},
+          extraScript=~{}
+      )}">
+<main>
+    <div class="main">
+        <div class="d-flex align-center justify-between mb-3">
+            <div class="page-header" style="margin-bottom:0;">
+                <h2>GESTÃO DE <span>CLIENTES</span></h2>
+                <p>// Painel administrativo</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="table-header">
+                <span class="table-title">// BASE DE CLIENTES</span>
+                <span class="text-mono" style="font-size:.7rem;color:var(--text-muted);"
+                      th:text="${clientes.size()} + ' registros'">0</span>
+            </div>
+            <div th:if="${!clientes.isEmpty()}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>NOME</th>
+                            <th>E-MAIL</th>
+                            <th>CPF</th>
+                            <th>TELEFONE</th>
+                            <th>CIDADE / UF</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="c,stat : ${clientes}">
+                            <td class="text-mono" style="font-size:.7rem;color:var(--text-muted);"
+                                th:text="${stat.count}">1</td>
+                            <td style="font-weight:600;" th:text="${c.nome}">-</td>
+                            <td class="text-mono" style="font-size:.8rem;" th:text="${c.email}">-</td>
+                            <td class="text-mono" style="font-size:.8rem;" th:text="${c.cpf}">-</td>
+                            <td th:text="${c.telefone ?: '—'}">-</td>
+                            <td th:text="${(c.cidade ?: '—') + ' / ' + (c.estado ?: '—')}">-</td>
+                            <td>
+                                <span th:if="${c.ativo}"  class="badge badge-confirmado">ATIVO</span>
+                                <span th:unless="${c.ativo}" class="badge badge-cancelado">INATIVO</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${clientes.isEmpty()}" class="empty-state">
+                <div class="empty-icon">◈</div>
+                <h3>NENHUM CLIENTE CADASTRADO</h3>
+            </div>
+        </div>
+    </div>
+</main>
+</html>

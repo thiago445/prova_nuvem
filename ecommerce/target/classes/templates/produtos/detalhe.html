@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout :: html(
+          pageTitle=${produto.marca + ' ' + produto.modelo + ' — NEXUS STORE'},
+          content=~{::main},
+          extraHead=~{},
+          extraScript=~{}
+      )}">
+<main>
+    <div class="main">
+        <a href="/" class="btn btn-ghost btn-sm mb-3">← VOLTAR</a>
+
+        <div class="produto-detalhe-grid">
+            <!-- Imagem -->
+            <div>
+                <img th:if="${produto.imagemUrl != null && !produto.imagemUrl.isEmpty()}"
+                     th:src="${produto.imagemUrl}" th:alt="${produto.modelo}"
+                     class="produto-detalhe-img"/>
+                <div th:unless="${produto.imagemUrl != null && !produto.imagemUrl.isEmpty()}"
+                     style="width:100%;aspect-ratio:1;background:var(--bg-card2);border-radius:8px;
+                            border:1px solid var(--border-glow);display:flex;align-items:center;
+                            justify-content:center;font-size:5rem;color:rgba(0,245,255,0.1);">◈</div>
+            </div>
+
+            <!-- Informações -->
+            <div>
+                <div class="text-mono text-cyan" style="font-size:0.7rem;letter-spacing:.2em;margin-bottom:.5rem;"
+                     th:text="${produto.marca}">MARCA</div>
+                <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--text-bright);margin-bottom:.5rem;line-height:1.2;"
+                    th:text="${produto.modelo}">MODELO</h1>
+                <div th:if="${produto.categoria}"
+                     style="display:inline-block;padding:2px 12px;border:1px solid rgba(191,90,242,0.4);
+                            border-radius:20px;font-size:0.7rem;color:var(--neon-purple);font-family:var(--font-mono);
+                            margin-bottom:1.5rem;"
+                     th:text="${produto.categoria}">CATEGORIA</div>
+
+                <p style="color:var(--text-muted);line-height:1.7;margin-bottom:2rem;"
+                   th:text="${produto.descricao ?: 'Sem descrição disponível.'}">Desc</p>
+
+                <!-- Preço -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-glow);
+                            border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;">
+                    <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--neon-cyan);
+                                letter-spacing:.2em;margin-bottom:.5rem;">// PREÇO</div>
+                    <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:900;
+                                color:var(--neon-green);text-shadow:0 0 20px rgba(57,255,20,.4);">
+                        <span style="font-size:1rem;">R$</span>
+                        <span th:text="${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                    </div>
+                    <div style="margin-top:.75rem;">
+                        <span th:if="${produto.quantidade > 5}"   class="produto-estoque estoque-ok"  th:text="'◉ ' + produto.quantidade + ' em estoque'">OK</span>
+                        <span th:if="${produto.quantidade > 0 && produto.quantidade <= 5}" class="produto-estoque estoque-low" th:text="'⚠ Apenas ' + produto.quantidade + ' restantes'">LOW</span>
+                        <span th:if="${produto.quantidade == 0}"  class="produto-estoque estoque-zero">✕ PRODUTO ESGOTADO</span>
+                    </div>
+                </div>
+
+                <!-- Quantidade e compra -->
+                <div th:if="${produto.quantidade > 0}">
+                    <div style="margin-bottom:1rem;">
+                        <label class="form-label" style="display:block;margin-bottom:.4rem;">// QUANTIDADE</label>
+                        <div class="d-flex align-center gap-1">
+                            <button onclick="changeQty(-1)" class="btn btn-ghost" style="padding:.5rem .9rem;">−</button>
+                            <input type="number" id="qty" value="1" min="1"
+                                   th:max="${produto.quantidade}"
+                                   class="form-input" style="width:80px;text-align:center;"/>
+                            <button onclick="changeQty(1)" class="btn btn-ghost" style="padding:.5rem .9rem;">+</button>
+                        </div>
+                    </div>
+                    <a th:id="btnComprar"
+                       th:href="@{/checkout/{id}(id=${produto.id})}?quantidade=1"
+                       class="btn btn-cyan" style="width:100%;justify-content:center;font-size:.8rem;">
+                       ▶ COMPRAR AGORA
+                    </a>
+                </div>
+
+                <!-- Admin actions -->
+                <div class="d-flex gap-1 mt-2">
+                    <a th:href="@{/produtos/editar/{marca}/{id}(marca=${produto.marca.toUpperCase()},id=${produto.id})}"
+                       class="btn btn-ghost btn-sm">EDITAR</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script>
+    const max = [[${produto.quantidade}]];
+    function changeQty(delta) {
+        const input = document.getElementById('qty');
+        let v = parseInt(input.value) + delta;
+        if (v < 1) v = 1;
+        if (v > max) v = max;
+        input.value = v;
+        document.getElementById('btnComprar').href =
+            '/checkout/[[${produto.id}]]?quantidade=' + v;
+    }
+    document.getElementById('qty').addEventListener('input', function () {
+        let v = parseInt(this.value) || 1;
+        if (v < 1) v = 1;
+        if (v > max) v = max;
+        this.value = v;
+        document.getElementById('btnComprar').href =
+            '/checkout/[[${produto.id}]]?quantidade=' + v;
+    });
+</script>
+</html>

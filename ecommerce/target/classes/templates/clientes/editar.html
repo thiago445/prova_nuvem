@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR"
+      th:replace="~{layout :: html(
+          pageTitle='Editar Perfil — NEXUS STORE',
+          content=~{::main},
+          extraHead=~{},
+          extraScript=~{}
+      )}">
+<main>
+    <div class="main">
+        <a href="/area-cliente" class="btn btn-ghost btn-sm mb-3">← VOLTAR</a>
+
+        <div class="form-card">
+            <div class="form-title">EDITAR PERFIL</div>
+            <div class="form-subtitle">// Atualize seus dados pessoais e de entrega</div>
+
+            <form action="/area-cliente/editar" method="post">
+                <div class="form-grid">
+                    <div class="form-group span2">
+                        <label class="form-label">// NOME COMPLETO</label>
+                        <input class="form-input" type="text" name="nome"
+                               th:value="${cliente.nome}" required/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">// E-MAIL</label>
+                        <input class="form-input" type="email" name="email"
+                               th:value="${cliente.email}" required/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">// CPF</label>
+                        <input class="form-input" type="text" name="cpf"
+                               th:value="${cliente.cpf}" maxlength="14"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">// TELEFONE</label>
+                        <input class="form-input" type="text" name="telefone"
+                               th:value="${cliente.telefone}" maxlength="15"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">// CEP</label>
+                        <input class="form-input" type="text" name="cep"
+                               th:value="${cliente.cep}" maxlength="9"/>
+                    </div>
+                    <div class="form-group span2">
+                        <label class="form-label">// ENDEREÇO</label>
+                        <input class="form-input" type="text" name="endereco"
+                               th:value="${cliente.endereco}"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">// CIDADE</label>
+                        <input class="form-input" type="text" name="cidade"
+                               th:value="${cliente.cidade}"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">// ESTADO</label>
+                        <select class="form-select" name="estado">
+                            <option th:each="uf : ${ {'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'} }"
+                                    th:value="${uf}" th:text="${uf}"
+                                    th:selected="${cliente.estado == uf}">UF</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">// NOVA SENHA (deixe em branco para manter)</label>
+                        <input class="form-input" type="password" name="senha"
+                               placeholder="Nova senha..." minlength="6"/>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color:var(--text-muted);">// CONTA ATIVA</label>
+                        <input type="hidden" name="ativo" value="true"/>
+                        <input class="form-input" type="text" value="◉ ATIVA" readonly
+                               style="color:var(--neon-green);cursor:default;"/>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/area-cliente" class="btn btn-ghost">CANCELAR</a>
+                    <button type="submit" class="btn btn-cyan">✓ SALVAR ALTERAÇÕES</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</html>

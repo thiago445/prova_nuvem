@@ -1,0 +1,15 @@
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/service/ClienteService.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/controller/ClienteController.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/model/table_Produto.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/service/ProdutoService.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/model/talbe_Pedido.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/service/PedidoService.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/service/BlobStorageService.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/config/AzureConfig.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/controller/CheckoutController.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/NexusStoreApplication.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/controller/ProdutoController.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/service/TableStorageService.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/controller/HomeController.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/model/table_Cliente.java
+/home/thiago/IdeaProjects/nexus-store/ecommerce/src/main/java/com/nexus/store/controller/PedidoAdminController.java

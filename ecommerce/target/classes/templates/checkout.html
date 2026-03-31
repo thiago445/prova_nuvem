@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+
+<h1>Finalizar Compra</h1>
+
+<p th:text="${produto.modelo}"></p>
+<p>Quantidade: <span th:text="${quantidade}"></span></p>
+
+<form method="post" action="/checkout/confirmar">
+    <input type="hidden" name="produtoId" th:value="${produto.id}" />
+    <input type="hidden" name="quantidade" th:value="${quantidade}" />
+
+    Pagamento:
+    <select name="metodoPagamento">
+        <option th:each="m : ${metodosPagamento}" th:value="${m}" th:text="${m}"></option>
+    </select>
+
+    <br>
+
+    Entrega:
+    <select name="metodoEntrega">
+        <option th:each="m : ${metodosEntrega}" th:value="${m}" th:text="${m}"></option>
+    </select>
+
+    <br>
+
+    <button type="submit">Confirmar</button>
+</form>
+
+</body>
+</html>
